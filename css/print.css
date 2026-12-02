@@ -1,69 +1,168 @@
-/* Moldura A4 na tela (Paisagem e Retrato) */
+/* ==========================================================================
+   ESTILOS GERAIS DE IMPRESSÃO E MOLDURA BASE A4
+   Projeto: AnaqMaps - Vigilância Ambiental Mooca
+   ========================================================================== */
+
+/* Moldura A4 na tela (Base compartilhada) */
 .print-frame {
     position: absolute;
-    border: 2px dashed #2F80ED;
-    background-color: rgba(47, 128, 237, 0.08);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1.5px solid rgba(47, 128, 237, 0.75);
+    border-radius: 3px;
+    background-color: transparent;
     pointer-events: none;
     z-index: 1000;
-    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
-    transition: width 0.3s ease, height 0.3s ease;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
 }
 
-/* Formato A4 Paisagem: 297mm x 210mm */
-.print-frame.a4-landscape {
-    width: 297mm;
-    height: 210mm;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
+/* Cabeçalho proporcional simulado dentro da moldura (acima da área do mapa) */
+.print-frame .frame-preview-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #f8fafc;
+    border: 1px solid #0f172a;
+    border-bottom: 1.5px solid #0f172a;
+    padding: 0 10px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: 100%;
+    overflow: hidden;
 }
 
-/* Formato A4 Retrato: 210mm x 297mm */
-.print-frame.a4-portrait {
-    width: 210mm;
-    height: 297mm;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
+.print-frame .frame-preview-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.print-frame .frame-preview-badge {
+    font-size: 10px;
+    font-weight: 700;
+    color: #2F80ED;
+    background: rgba(47, 128, 237, 0.12);
+    padding: 2px 8px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Janela exata da área do mapa que será impressa */
+.print-frame .frame-map-area {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    background: transparent;
+    outline: 2px dashed #2F80ED;
+    outline-offset: 0;
+    box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.46);
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+/* Marcas de canto para leitura precisa do enquadramento */
+.print-frame .frame-corner {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: #2F80ED;
+    border-style: solid;
+    pointer-events: none;
+}
+
+.print-frame .frame-corner.nw {
+    top: -2px;
+    left: -2px;
+    border-width: 3px 0 0 3px;
+}
+
+.print-frame .frame-corner.ne {
+    top: -2px;
+    right: -2px;
+    border-width: 3px 3px 0 0;
+}
+
+.print-frame .frame-corner.sw {
+    bottom: -2px;
+    left: -2px;
+    border-width: 0 0 3px 3px;
+}
+
+.print-frame .frame-corner.se {
+    bottom: -2px;
+    right: -2px;
+    border-width: 0 3px 3px 0;
 }
 
 .print-frame-label {
     position: absolute;
     background: #2F80ED;
     color: white;
-    padding: 3px 9px;
+    padding: 4px 10px;
     font-size: 11px;
     font-weight: 700;
     border-radius: 4px;
     pointer-events: none;
     z-index: 1001;
     letter-spacing: 0.5px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
-    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    text-transform: uppercase;
 }
 
 .print-frame-controls {
     position: absolute;
     top: 15px;
     right: 15px;
-    background: white;
+    background: #ffffff;
     padding: 12px;
     border-radius: 8px;
     border: 1px solid rgba(47, 128, 237, 0.25);
     border-top: 4px solid #2F80ED;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-    z-index: 1001;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    z-index: 1002;
     display: none;
-    min-width: 175px;
+    min-width: 205px;
 }
 
 .print-frame-controls-title {
     font-size: 0.8em;
-    font-weight: 700;
+    font-weight: 800;
     color: #2F80ED;
     margin-bottom: 8px;
     text-align: center;
     text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.print-frame-coords {
+    font-size: 10px;
+    line-height: 1.35;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 6px 8px;
+    margin-bottom: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.print-frame-coords strong {
+    color: #0f172a;
 }
 
 .frame-toggle {
@@ -75,7 +174,7 @@
     border-radius: 5px;
     cursor: pointer;
     font-size: 0.85em;
-    font-weight: 500;
+    font-weight: 600;
     margin-bottom: 6px;
     transition: all 0.2s ease;
     box-shadow: 0 2px 4px rgba(47, 128, 237, 0.25);
@@ -83,6 +182,10 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
+}
+
+.frame-toggle:last-child {
+    margin-bottom: 0;
 }
 
 .frame-toggle:hover {
@@ -96,7 +199,19 @@
     transform: translateY(0);
 }
 
-/* Cabeçalho de impressão (oculto na tela) */
+.frame-toggle.secondary {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    box-shadow: none;
+}
+
+.frame-toggle.secondary:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+/* Cabeçalho de impressão (oculto na tela, ativo na impressão) */
 .header-print {
     display: none;
 }
@@ -106,105 +221,68 @@
     align-items: center;
     justify-content: center;
     gap: 20px;
-    padding: 15px 0;
+    padding: 10px 0;
     text-align: center;
     width: 100%;
-    border-bottom: 2px solid #a9a9a9;
-    margin-bottom: 10px;
+    border-bottom: 2px solid #0f172a;
+    margin-bottom: 8px;
     background-color: white;
     box-sizing: border-box;
 }
 
 .print-logo {
-    height: 60px;
+    height: 50px;
     width: auto;
     display: block;
 }
 
 #print-title {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: bold;
-    color: #2c3e50;
+    color: #0f172a;
     margin: 0;
     text-align: center;
     flex: 1;
 }
 
-/* Regras de impressão */
+/* ==========================================================================
+   ESTADO DE PREPARAÇÃO PARA IMPRESSÃO (SINCRONIA DE VIEWPORT E TILES)
+   ========================================================================== */
+
+body.preparando-impressao {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: auto !important;
+    height: auto !important;
+}
+
+body.preparando-impressao .tools-panel,
+body.preparando-impressao .print-frame,
+body.preparando-impressao .print-frame-label,
+body.preparando-impressao .print-frame-controls,
+body.preparando-impressao .leaflet-control-container,
+body.preparando-impressao .search-box,
+body.preparando-impressao .header,
+body.preparando-impressao .logo {
+    display: none !important;
+}
+
+/* ==========================================================================
+   REGRAS GERAIS DE IMPRESSÃO (@MEDIA PRINT)
+   ========================================================================== */
+
 @media print {
+    /* Elementos da interface que devem sumir na impressão */
     .tools-panel,
     .print-frame,
+    .print-frame-label,
     .print-frame-controls,
     .leaflet-control-container,
     .search-box,
+    .header,
     .logo {
         display: none !important;
-    }
-
-    .header-print {
-        display: block !important;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        z-index: 10000;
-        background: white !important;
-        padding: 10px 0 !important;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        page-break-inside: avoid;
-    }
-
-    .container {
-        margin-top: 90px !important;
-        height: calc(100vh - 90px) !important;
-        overflow: visible !important;
-    }
-
-    .header {
-        display: none !important;
-    }
-
-    .print-logo-title {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        padding: 10px 20px !important;
-        page-break-inside: avoid;
-    }
-
-    .print-logo {
-        display: block !important;
-        height: 50px !important;
-        width: auto !important;
-    }
-
-    #print-title {
-        display: block !important;
-        font-size: 32px !important;
-        font-weight: bold !important;
-        color: #2c3e50 !important;
-        text-align: center !important;
-        margin: 0 !important;
-    }
-
-    .main-content {
-        margin: 0 !important;
-        padding: 0 !important;
-        height: calc(100vh - 90px) !important;
-        display: block !important;
-    }
-
-    .map-container {
-        height: calc(100vh - 90px) !important;
-        width: 100% !important;
-        position: relative !important;
-    }
-
-    #map {
-        height: 100% !important;
-        width: 100% !important;
-        border: 1px solid #ccc !important;
-        page-break-inside: avoid;
     }
 
     * {
@@ -214,59 +292,18 @@
         print-color-adjust: exact !important;
     }
 
-    body {
+    html, body {
         background: white !important;
         margin: 0 !important;
         padding: 0 !important;
         overflow: visible !important;
         height: auto !important;
-        -webkit-print-color-adjust: exact;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
     }
 
     .leaflet-interactive {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
-    }
-
-    .title-input {
-        background: white !important;
-        color: black !important;
-        border: 1px solid #ccc !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-    }
-}
-
-@page {
-    margin: 15mm;
-    size: A4;
-}
-
-@media print and (orientation: portrait) {
-    .print-logo-title {
-        flex-direction: row;
-        gap: 15px;
-    }
-
-    .print-logo {
-        height: 45px !important;
-    }
-
-    #print-title {
-        font-size: 20px !important;
-    }
-}
-
-@media print and (orientation: landscape) {
-    .print-logo-title {
-        gap: 25px;
-    }
-
-    .print-logo {
-        height: 55px !important;
-    }
-
-    #print-title {
-        font-size: 34px !important;
     }
 }

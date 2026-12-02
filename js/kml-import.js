@@ -2,6 +2,229 @@
    IMPORTAÇÃO KML E GERENCIAMENTO DE CAMADAS
    ============================================= */
 
+/**
+ * Constrói uma tabela HTML com as propriedades e dados de um elemento/marcador importado
+ */
+function gerarTabelaPropriedadesPopup(properties, fallbackName) {
+    if (!properties || typeof properties !== 'object') {
+        return '';
+    }
+
+    // Se houver description (frequente em KMLs do Google Earth/MyMaps contendo HTML com tabelas embutidas)
+    if (properties.description && typeof properties.description === 'string') {
+        const rawDesc = properties.description.trim();
+        if (rawDesc.length > 0) {
+            // Tenta extrair ou limpar tabelas/dados embutidos no HTML do KML
+            const tabelaProcessada = processarDescricaoKml(rawDesc);
+            if (tabelaProcessada) {
+                return tabelaProcessada;
+            }
+        }
+    }
+
+    const chavesIgnoradas = new Set([
+        'styleUrl', 'styleHash', 'styleMapHash', 'stroke', 'fill',
+        'fill-opacity', 'stroke-opacity', 'stroke-width', 'icon', 'description'
+    ]);
+
+    const entradas = Object.entries(properties).filter(([chave, valor]) => {
+        if (chavesIgnoradas.has(chave)) return false;
+        if (valor === null || valor === undefined || valor === '') return false;
+        return true;
+    });
+
+    if (entradas.length === 0) {
+        return '';
+    }
+
+    let linhasHtml = '';
+    let contadorPares = 0;
+    entradas.forEach(([chave, valor]) => {
+        let valorFormatado = valor;
+        if (typeof valor === 'object') {
+            try {
+                valorFormatado = JSON.stringify(valor);
+            } catch (e) {
+                valorFormatado = String(valor);
+            }
+        }
+        const zebraClass = (contadorPares % 2 === 1) ? ' class="row-alt"' : '';
+        contadorPares++;
+        linhasHtml += `
+            <tr${zebraClass}>
+                <td>${escapeHtmlKml(chave)}</td>
+                <td>${escapeHtmlKml(String(valorFormatado))}</td>
+            </tr>
+        `;
+    });
+
+    return `
+        <div class="popup-table-container">
+            <table class="popup-table">
+                <tbody>
+                    ${linhasHtml}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
+/**
+ * Processa a descrição de KML (muitas vezes exportada pelo ArcGIS/QGIS/Google Earth como tabelas aninhadas em HTML)
+ */
+function processarDescricaoKml(descStr) {
+    try {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(descStr, 'text/html');
+
+        // Seleciona todas as linhas de tabela
+        const todasLinhas = Array.from(doc.querySelectorAll('tr'));
+        let linhasFiltradas = [];
+
+        todasLinhas.forEach(tr => {
+            // Ignora linhas contêineres que possuem tabelas aninhadas dentro delas
+            if (tr.querySelector('table')) {
+                return;
+            }
+
+            const celulas = Array.from(tr.querySelectorAll('th, td'));
+            if (celulas.length === 0) return;
+
+            // Linha com 2 células (Chave / Valor clássico como FID: 47, SET_AMB: 1001, etc.)
+            if (celulas.length === 2) {
+                const chave = celulas[0].textContent.trim();
+                const valor = celulas[1].textContent.trim();
+                if (chave || valor) {
+                    linhasFiltradas.push({
+                        tipo: 'par',
+                        chave: chave,
+                        valor: valor
+                    });
+                }
+            } else if (celulas.length === 1) {
+                // Linha com 1 célula (ex: cabeçalho ou código '1001')
+                const texto = celulas[0].textContent.trim();
+                if (texto) {
+                    linhasFiltradas.push({
+                        tipo: 'titulo',
+                        texto: texto
+                    });
+                }
+            } else {
+                // Linha com mais de 2 células
+                const valores = celulas.map(c => c.textContent.trim());
+                if (valores.some(v => v !== '')) {
+                    linhasFiltradas.push({
+                        tipo: 'multi',
+                        valores: valores
+                    });
+                }
+            }
+        });
+
+        if (linhasFiltradas.length > 0) {
+            let linhasHtml = '';
+            let contadorPares = 0;
+            linhasFiltradas.forEach(item => {
+                if (item.tipo === 'par') {
+                    const zebraClass = (contadorPares % 2 === 1) ? ' class="row-alt"' : '';
+                    contadorPares++;
+                    linhasHtml += `
+                        <tr${zebraClass}>
+                            <td>${escapeHtmlKml(item.chave)}</td>
+                            <td>${escapeHtmlKml(item.valor)}</td>
+                        </tr>
+                    `;
+                } else if (item.tipo === 'titulo') {
+                    linhasHtml += `
+                        <tr class="popup-table-header-row">
+                            <td colspan="2">${escapeHtmlKml(item.texto)}</td>
+                        </tr>
+                    `;
+                } else if (item.tipo === 'multi') {
+                    linhasHtml += '<tr>';
+                    item.valores.forEach(v => {
+                        linhasHtml += `<td>${escapeHtmlKml(v)}</td>`;
+                    });
+                    linhasHtml += '</tr>';
+                }
+            });
+
+            return `
+                <div class="popup-table-container">
+                    <table class="popup-table">
+                        <tbody>
+                            ${linhasHtml}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        // Se tiver texto ou tags sem table (ex: listas de texto chave: valor)
+        if (doc.body && doc.body.textContent.trim().length > 0) {
+            const texto = doc.body.textContent.trim();
+            const linhas = texto.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+            
+            let linhasHtml = '';
+            let temPares = false;
+
+            linhas.forEach(linha => {
+                const idxSeparador = linha.indexOf(':');
+                if (idxSeparador > 0 && idxSeparador < linha.length - 1) {
+                    temPares = true;
+                    const chave = linha.substring(0, idxSeparador).trim();
+                    const valor = linha.substring(idxSeparador + 1).trim();
+                    linhasHtml += `
+                        <tr>
+                            <th>${escapeHtmlKml(chave)}</th>
+                            <td>${escapeHtmlKml(valor)}</td>
+                        </tr>
+                    `;
+                }
+            });
+
+            if (temPares && linhasHtml) {
+                return `
+                    <div class="popup-table-container">
+                        <table class="popup-table">
+                            <tbody>
+                                ${linhasHtml}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="popup-table-container">
+                    <table class="popup-table">
+                        <tbody>
+                            <tr>
+                                <th>Descrição</th>
+                                <td>${escapeHtmlKml(texto)}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+    } catch (e) {
+        console.warn('Erro ao processar descrição do KML:', e);
+    }
+    return '';
+}
+
+function escapeHtmlKml(str) {
+    if (!str) return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
 function importarKML() {
     const input = document.createElement('input');
     input.type = 'file';
@@ -75,9 +298,11 @@ function importarKML() {
                         });
                     }
 
+                    const tabelaDados = gerarTabelaPropriedadesPopup(layer.feature?.properties, nomeElemento);
                     layer.bindPopup(`
                         <b>${nomeElemento}</b><br>
                         <em>Polígono KML Importado</em><br>
+                        ${tabelaDados}
                         <button onclick="editarRotuloPoligono('${polygonId}')">Editar Rótulo</button>
                         <button onclick="removerPoligonoIndividual('${polygonId}')">Remover Polígono</button>
                     `);
@@ -85,6 +310,16 @@ function importarKML() {
                     if (isDraggingEnabled) {
                         configurarArrastePoligono(layer);
                     }
+                } else if (layer instanceof L.Marker) {
+                    // Marcador pontual importado via KML
+                    const tabelaDados = gerarTabelaPropriedadesPopup(layer.feature?.properties, nomeElemento);
+                    layer.bindPopup(`
+                        <div class="marker-popup">
+                            <b>${nomeElemento}</b><br>
+                            <small style="color: #666;">Marcador KML Importado</small><br>
+                            ${tabelaDados}
+                        </div>
+                    `);
                 }
             });
 
@@ -358,9 +593,11 @@ function processarKmlPredefinido(kmlTexto, camada, layerId) {
                 });
             }
 
+            const tabelaDados = gerarTabelaPropriedadesPopup(layer.feature?.properties, nomeElemento);
             layer.bindPopup(`
                 <b>${nomeElemento}</b><br>
                 <small style="color: #666;">Camada: ${camada.nome}</small><br>
+                ${tabelaDados}
                 <button onclick="editarRotuloPoligono('${polygonId}')">Editar Rótulo</button>
                 <button onclick="removerPoligonoIndividual('${polygonId}')">Remover Polígono</button>
             `);
@@ -368,6 +605,16 @@ function processarKmlPredefinido(kmlTexto, camada, layerId) {
             if (isDraggingEnabled) {
                 configurarArrastePoligono(layer);
             }
+        } else if (layer instanceof L.Marker) {
+            // Marcador pontual importado via camada predefinida KML
+            const tabelaDados = gerarTabelaPropriedadesPopup(layer.feature?.properties, nomeElemento);
+            layer.bindPopup(`
+                <div class="marker-popup">
+                    <b>${nomeElemento}</b><br>
+                    <small style="color: #666;">Camada: ${camada.nome}</small><br>
+                    ${tabelaDados}
+                </div>
+            `);
         }
     });
 

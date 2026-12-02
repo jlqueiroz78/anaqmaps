@@ -1,7 +1,11 @@
-/* =============================================
-   IMPRESSÃO E MOLDURA A4 (PAISAGEM E RETRATO)
-   ============================================= */
+/* ==========================================================================
+   INTEGRAÇÃO E COMANDOS DE IMPRESSÃO / MOLDURA A4
+   Projeto: AnaqMaps - Vigilância Ambiental Mooca
+   ========================================================================== */
 
+/**
+ * Alterna a exibição das opções de impressão no painel lateral
+ */
 function togglePrintOptions() {
     const printOptions = document.getElementById('printOptions');
     if (!printOptions) return;
@@ -11,6 +15,9 @@ function togglePrintOptions() {
     } else {
         printOptions.style.display = 'block';
         sincronizarTitulo();
+        if (typeof PrintFramesManager !== 'undefined') {
+            PrintFramesManager.sincronizarMetadados();
+        }
     }
 }
 
@@ -18,6 +25,11 @@ function togglePrintOptions() {
  * Atualiza o posicionamento do rótulo da moldura A4 relativo ao container do mapa
  */
 function atualizarPosicaoRotuloMoldura() {
+    if (typeof PrintFramesManager !== 'undefined') {
+        PrintFramesManager.atualizarDimensoesNaTela();
+        return;
+    }
+
     const moldura = document.getElementById('printFrame');
     const label = document.getElementById('printFrameLabel');
     if (!moldura || !label || moldura.style.display === 'none') return;
@@ -39,6 +51,11 @@ function atualizarPosicaoRotuloMoldura() {
  * Atualiza as classes CSS e dimensões da moldura conforme a orientação selecionada
  */
 function atualizarMolduraVisual() {
+    if (typeof PrintFramesManager !== 'undefined') {
+        PrintFramesManager.atualizarMolduraVisual();
+        return;
+    }
+
     const moldura = document.getElementById('printFrame');
     const label = document.getElementById('printFrameLabel');
     const orientacaoSelect = document.getElementById('orientacao');
@@ -61,6 +78,14 @@ function atualizarMolduraVisual() {
  * Define explicitamente a orientação da moldura e da impressão ('portrait' ou 'landscape')
  */
 function definirMolduraOrientacao(orientacao) {
+    if (typeof PrintFramesManager !== 'undefined') {
+        PrintFramesManager.setOrientacao(orientacao);
+        if (!PrintFramesManager.molduraVisivel) {
+            PrintFramesManager.toggleMoldura(true);
+        }
+        return;
+    }
+
     const orientacaoSelect = document.getElementById('orientacao');
     if (orientacaoSelect) {
         orientacaoSelect.value = orientacao;
@@ -77,6 +102,11 @@ function definirMolduraOrientacao(orientacao) {
  * Alterna dinamicamente entre formato Retrato e Paisagem
  */
 function alternarOrientacaoMoldura() {
+    if (typeof PrintFramesManager !== 'undefined') {
+        PrintFramesManager.alternarOrientacao();
+        return;
+    }
+
     const orientacaoSelect = document.getElementById('orientacao');
     const atual = orientacaoSelect ? orientacaoSelect.value : 'landscape';
     const nova = atual === 'portrait' ? 'landscape' : 'portrait';
@@ -87,6 +117,11 @@ function alternarOrientacaoMoldura() {
  * Sincroniza a moldura caso o usuário mude o select de orientação no painel de impressão
  */
 function sincronizarOrientacaoMoldura(novaOrientacao) {
+    if (typeof PrintFramesManager !== 'undefined') {
+        PrintFramesManager.setOrientacao(novaOrientacao);
+        return;
+    }
+
     if (molduraVisivel) {
         atualizarMolduraVisual();
     }
@@ -96,6 +131,14 @@ function sincronizarOrientacaoMoldura(novaOrientacao) {
  * Exibe ou oculta a moldura A4
  */
 function toggleMolduraImpressao(orientacaoDesejada) {
+    if (typeof PrintFramesManager !== 'undefined') {
+        if (orientacaoDesejada) {
+            PrintFramesManager.setOrientacao(orientacaoDesejada);
+        }
+        PrintFramesManager.toggleMoldura();
+        return;
+    }
+
     const moldura = document.getElementById('printFrame');
     const label = document.getElementById('printFrameLabel');
     const controls = document.querySelector('.print-frame-controls');
@@ -141,59 +184,38 @@ function toggleMolduraImpressao(orientacaoDesejada) {
     }
 }
 
-// Redimensionamento de janela atualiza rótulo
-window.addEventListener('resize', () => {
-    if (molduraVisivel) atualizarPosicaoRotuloMoldura();
-});
-
 /**
  * Prepara o documento e dispara a impressão A4 com orientação configurada
  */
 function prepararImpressao() {
+    if (typeof PrintFramesManager !== 'undefined') {
+        PrintFramesManager.prepararEImprimir();
+        return;
+    }
+
     sincronizarTituloParaMapa();
 
     const titulo =
-        document.getElementById('tituloImpressao').value ||
-        document.getElementById('map-title').value ||
-        'Título Mapa ...';
+        document.getElementById('tituloImpressao')?.value ||
+        document.getElementById('map-title')?.value ||
+        'Vigilância Ambiental Mooca';
     const orientacao = document.getElementById('orientacao')?.value || 'landscape';
 
-    document.getElementById('map-title').value = titulo;
-    document.getElementById('print-title').textContent = titulo;
-    document.body.setAttribute('data-print-date', new Date().toLocaleDateString('pt-BR'));
+    const printTitle = document.getElementById('print-title');
+    if (printTitle) printTitle.textContent = titulo;
 
     const style = document.createElement('style');
     style.id = 'dynamic-print-style';
     style.innerHTML = `
         @page {
             size: A4 ${orientacao};
-            margin: 6mm;
-        }
-
-        @media print {
-            .container {
-                margin-top: 90px !important;
-                height: calc(100vh - 90px) !important;
-            }
-
-            .main-content {
-                height: calc(100vh - 90px) !important;
-            }
-
-            .map-container {
-                height: calc(100vh - 90px) !important;
-            }
-
-            #map {
-                height: 100% !important;
-            }
+            margin: 8mm;
         }
     `;
     document.head.appendChild(style);
 
     setTimeout(() => {
         window.print();
-
         setTimeout(() => {
             if (style.parentNode) document.head.removeChild(style);
         }, 150);

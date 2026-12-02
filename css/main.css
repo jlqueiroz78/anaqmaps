@@ -4,3 +4,5 @@
 @import url('labels.css');
 @import url('polygons.css');
 @import url('print.css');
+@import url('print-portrait.css');
+@import url('print-landscape.css');

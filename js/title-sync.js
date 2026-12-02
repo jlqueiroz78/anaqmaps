@@ -9,6 +9,10 @@ function sincronizarTitulo() {
 
     tituloImpressao.value = tituloMapa;
     printTitle.textContent = tituloMapa || 'Mapa AnaqMaps';
+
+    if (typeof PrintFramesManager !== 'undefined') {
+        PrintFramesManager.sincronizarMetadados();
+    }
 }
 
 function sincronizarTituloParaMapa() {
@@ -18,4 +22,8 @@ function sincronizarTituloParaMapa() {
 
     tituloMapa.value = tituloImpressao;
     printTitle.textContent = tituloImpressao || 'Mapa AnaqMaps';
+
+    if (typeof PrintFramesManager !== 'undefined') {
+        PrintFramesManager.sincronizarMetadados();
+    }
 }

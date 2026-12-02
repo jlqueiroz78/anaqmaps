@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moldura de Impressão A4 - Paisagem (297 x 210 mm)</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/print.css">
+    <link rel="stylesheet" href="../css/print-landscape.css">
+
+    <style>
+        /* Estilos do visualizador de template na tela */
+        body {
+            background-color: #0f172a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: #1e293b;
+        }
+
+        .template-toolbar {
+            width: 297mm;
+            max-width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            box-sizing: border-box;
+        }
+
+        .template-toolbar h2 {
+            margin: 0;
+            font-size: 15px;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .template-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-action {
+            background: #2F80ED;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-action:hover {
+            background: #1a68d1;
+        }
+
+        .btn-action.secondary {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-action.secondary:hover {
+            background: #e2e8f0;
+        }
+
+        /* Prancha A4 na visualização em tela */
+        .page-preview {
+            width: 297mm;
+            height: 210mm;
+            background: #ffffff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            padding: 8mm;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sample-map {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-color: #f1f5f9;
+        }
+
+        .grid-coordinate {
+            position: absolute;
+            font-size: 8px;
+            color: #64748b;
+            font-family: monospace;
+        }
+
+        @media print {
+            body {
+                background: none !important;
+                padding: 0 !important;
+            }
+            .template-toolbar {
+                display: none !important;
+            }
+            .page-preview {
+                box-shadow: none !important;
+                padding: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body class="modo-paisagem">
+
+    <!-- Barra de ferramentas do template -->
+    <div class="template-toolbar">
+        <h2>
+            <i class="fas fa-image" style="color: #2F80ED;"></i>
+            Template A4 Paisagem (297mm × 210mm)
+        </h2>
+        <div class="template-actions">
+            <a href="moldura-retrato.html" class="btn-action secondary">
+                <i class="fas fa-portrait"></i> Ver Retrato
+            </a>
+            <button onclick="window.print()" class="btn-action">
+                <i class="fas fa-print"></i> Imprimir / Gerar PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- Prancha Cartográfica A4 Paisagem -->
+    <div class="page-preview">
+        <div class="cartographic-sheet">
+            
+            <!-- Cabeçalho Técnico Horizontal -->
+            <header class="sheet-header">
+                <div class="logo-area">
+                    <img src="../assets/images/Logo_trans_1.png" alt="Logo Institucional">
+                </div>
+                <div class="title-area">
+                    <h1 id="template-title" contenteditable="true" title="Clique para editar o título">
+                        Vigilância Ambiental Mooca - Mapeamento Espacial
+                    </h1>
+                    <div class="subtitle" contenteditable="true" title="Clique para editar">
+                        Unidade de Vigilância em Saúde (UVIS) • Subprefeituras Mooca / Aricanduva
+                    </div>
+                </div>
+                <div class="meta-area">
+                    <span><strong>Data:</strong> <span id="current-date">--/--/----</span></span>
+                    <span><strong>Formato:</strong> A4 Paisagem</span>
+                    <span><strong>Projeção:</strong> SIRGAS 2000</span>
+                </div>
+            </header>
+
+            <!-- Área Central do Mapa Panorâmica -->
+            <main class="sheet-body">
+                <div class="sample-map" id="map-viewport">
+                    <!-- Rosa dos Ventos Cartográfica (Norte) -->
+                    <div class="cartographic-north" title="Norte Cartográfico">
+                        <svg viewBox="0 0 100 100" width="38" height="38">
+                            <polygon points="50,10 60,50 50,42" fill="#0f172a" />
+                            <polygon points="50,10 40,50 50,42" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5" />
+                            <polygon points="50,90 60,50 50,58" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5" />
+                            <polygon points="50,90 40,50 50,58" fill="#64748b" />
+                            <circle cx="50" cy="50" r="4" fill="#2F80ED" />
+                            <text x="50" y="8" font-size="12" font-weight="900" text-anchor="middle" fill="#0f172a" font-family="sans-serif">N</text>
+                        </svg>
+                    </div>
+
+                    <!-- Escala Gráfica -->
+                    <div class="cartographic-scale">
+                        <div style="font-size: 7pt; margin-bottom: 2px;">Escala Gráfica</div>
+                        <div style="display: flex; align-items: center; gap: 2px;">
+                            <div style="width: 30px; height: 3px; background: #0f172a;"></div>
+                            <div style="width: 30px; height: 3px; background: #cbd5e1; border: 0.5px solid #0f172a;"></div>
+                            <div style="width: 30px; height: 3px; background: #0f172a;"></div>
+                            <span style="font-size: 6.5pt; margin-left: 4px;">200 m</span>
+                        </div>
+                    </div>
+
+                    <!-- Coordenadas nos cantos da moldura -->
+                    <div class="grid-coordinate" style="top: 3px; left: 5px;">-23.5600° S</div>
+                    <div class="grid-coordinate" style="top: 3px; right: 5px;">-46.5700° W</div>
+                    <div class="grid-coordinate" style="bottom: 3px; left: 5px;">-23.5700° S</div>
+                    <div class="grid-coordinate" style="bottom: 3px; right: 5px;">-46.5800° W</div>
+
+                    <div style="text-align: center; color: #475569; pointer-events: none;">
+                        <i class="fas fa-map-marked-alt" style="font-size: 42px; color: #2F80ED; opacity: 0.8; margin-bottom: 8px;"></i>
+                        <p style="font-size: 11pt; font-weight: 700; margin: 0; color: #1e293b;">Área de Enquadramento Panorâmico</p>
+                        <p style="font-size: 8pt; margin: 4px 0 0 0;">Esta área recebe o viewport interativo do Leaflet durante a exportação</p>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Carimbo / Rodapé Técnico Horizontal -->
+            <footer class="sheet-footer">
+                <div class="footer-box">
+                    <div class="footer-box-title"><i class="fas fa-list-ul"></i> Legenda Cartográfica</div>
+                    <div class="legend-items">
+                        <div class="legend-item">
+                            <span class="legend-color-box" style="background: rgba(47, 128, 237, 0.4); border-color: #2F80ED;"></span>
+                            <span>Polígonos Monitorados</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color-box" style="background: rgba(231, 76, 60, 0.2); border-color: #e74c3c; border-style: dashed;"></span>
+                            <span>Raio de Amostragem (150m)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color-box" style="background: #27ae60; border-color: #1e824c;"></span>
+                            <span>Camada KML Setores</span>
+                        </div>
+                        <div class="legend-item">
+                            <i class="fas fa-map-marker-alt" style="color: #e74c3c; font-size: 8pt;"></i>
+                            <span>Ponto de Referência</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-box">
+                    <div class="footer-box-title"><i class="fas fa-globe-americas"></i> Informações Cartográficas</div>
+                    <div style="font-size: 6.5pt; line-height: 1.35;">
+                        <div><strong>Sistema de Coordenadas:</strong> GCS SIRGAS 2000 • <strong>Projeção:</strong> Pseudo-Mercator</div>
+                        <div><strong>Base Cartográfica:</strong> OpenStreetMap / Geoapify Tiles</div>
+                    </div>
+                </div>
+
+                <div class="footer-box">
+                    <div class="footer-box-title"><i class="fas fa-signature"></i> Identificação e Emissão</div>
+                    <div style="font-size: 6.5pt; line-height: 1.35;">
+                        <div><strong>Órgão:</strong> PMSP / SMS / UVIS Mooca</div>
+                        <div><strong>Software:</strong> AnaqMaps v2.0</div>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('pt-BR');
+    </script>
+</body>
+</html>

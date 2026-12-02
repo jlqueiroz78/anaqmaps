@@ -68,11 +68,12 @@ AnaqMaps/
 │   ├── layout.css               # Estrutura do cabeçalho, painel lateral e mapa
 │   ├── main.css                 # Importador central de estilos
 │   ├── polygons.css             # Estilos de polígonos e do gerenciador
-│   └── print.css                # Regras de impressão e moldura A4 (Paisagem/Retrato)
+│   ├── print.css                # Regras gerais de impressão e moldura base
+│   ├── print-portrait.css       # Moldura e regras específicas A4 Retrato (210x297mm)
+│   └── print-landscape.css      # Moldura e regras específicas A4 Paisagem (297x210mm)
 ├── js/
 │   ├── config.js                # Estado global, camadas predefinidas e loader de variáveis
 │   ├── draw-polygons.js         # Manipulação do Leaflet Draw   
-│   │
 │   ├── kml-import.js            # Processamento de KML manual e camadas predefinidas
 │   ├── labels.js                # Criação, posicionamento e arraste de rótulos
 │   ├── main.js                  # Inicialização do ciclo de vida da aplicação
@@ -80,9 +81,13 @@ AnaqMaps/
 │   ├── markers-circle.js        # Marcador pontual e círculo de 150m
 │   ├── movement.js              # Movimentação/arraste de polígonos e textos
 │   ├── polygon-manager.js       # Listagem, contagem e alternância de polígonos
-│   ├── print.js                 # Lógica de moldura A4 e preparação de impressão
+│   ├── print-frames.js          # Gerenciador de molduras A4, proporção e metadados
+│   ├── print.js                 # Comandos e integração de impressão
 │   ├── search.js                # Busca de endereços (Nominatim)
 │   └── title-sync.js            # Sincronização em tempo real do título do mapa
+├── templates/
+│   ├── moldura-retrato.html     # Template visual de prancha técnica A4 Retrato
+│   └── moldura-paisagem.html    # Template visual de prancha técnica A4 Paisagem
 ├── .gitignore                   # Proteção contra vazamento de credenciais e logs
 ├── index.html                   # Estrutura principal da página
 └── README.md                    # Documentação do projeto

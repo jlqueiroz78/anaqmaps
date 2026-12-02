@@ -1,0 +1,336 @@
+/* ==========================================================================
+   MOLDURA DE IMPRESSÃO A4 - FORMATO PAISAGEM (LANDSCAPE)
+   Dimensões físicas A4: 297mm (largura) x 210mm (altura)
+   Área útil (@page margin 8mm): 281mm x 193mm
+   Área exata do mapa impresso: 275.5mm x 166.5mm (proporção 1.6547)
+   Projeto: AnaqMaps - Vigilância Ambiental Mooca
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. VISUALIZAÇÃO EM TELA (PREVIEW / GUIA DE ENQUADRAMENTO NA TELA)
+   -------------------------------------------------------------------------- */
+
+.print-frame.a4-landscape {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1.5px solid rgba(47, 128, 237, 0.8);
+    border-radius: 3px;
+    background-color: transparent;
+    pointer-events: none;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   2. REGRAS DE IMPRESSÃO (PAGED MEDIA @PAGE E @MEDIA PRINT)
+   -------------------------------------------------------------------------- */
+
+@page print-landscape-page {
+    size: A4 landscape;
+    margin: 8mm;
+}
+
+body.modo-paisagem {
+    page: print-landscape-page;
+}
+
+body.preparando-impressao.modo-paisagem .container {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 281mm !important;
+    height: 193mm !important;
+    border: 0.5mm solid #0f172a !important;
+    padding: 2mm !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    position: relative !important;
+}
+
+body.preparando-impressao.modo-paisagem .container::after {
+    content: '';
+    position: absolute;
+    top: 1mm;
+    bottom: 1mm;
+    left: 1mm;
+    right: 1mm;
+    border: 0.2mm solid #475569;
+    pointer-events: none;
+}
+
+body.preparando-impressao.modo-paisagem .header-print {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    border-bottom: 0.5mm solid #0f172a !important;
+    padding: 2mm 3mm !important;
+    margin-bottom: 2mm !important;
+    background: #f8fafc !important;
+    height: 19mm !important;
+    flex-shrink: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    position: static !important;
+    width: 100% !important;
+}
+
+body.preparando-impressao.modo-paisagem .header-print .logo-area {
+    display: flex !important;
+    align-items: center !important;
+    gap: 3mm !important;
+    flex-shrink: 0 !important;
+}
+
+body.preparando-impressao.modo-paisagem .header-print .print-logo {
+    height: 14mm !important;
+    width: auto !important;
+    object-fit: contain !important;
+    display: block !important;
+}
+
+body.preparando-impressao.modo-paisagem .header-print .title-area {
+    flex: 1 !important;
+    text-align: center !important;
+    padding: 0 6mm !important;
+    min-width: 0 !important;
+}
+
+body.preparando-impressao.modo-paisagem .header-print #print-title {
+    font-size: 15pt !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    line-height: 1.15 !important;
+    text-transform: uppercase !important;
+    display: block !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+body.preparando-impressao.modo-paisagem .header-print .subtitle {
+    font-size: 8pt !important;
+    font-weight: 600 !important;
+    color: #475569 !important;
+    margin-top: 0.8mm !important;
+    display: block !important;
+}
+
+body.preparando-impressao.modo-paisagem .header-print .meta-area {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    font-size: 7pt !important;
+    color: #334155 !important;
+    border-left: 1px solid #cbd5e1 !important;
+    padding-left: 4mm !important;
+    min-width: 34mm !important;
+    flex-shrink: 0 !important;
+}
+
+body.preparando-impressao.modo-paisagem .main-content {
+    display: flex !important;
+    flex: 1 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+body.preparando-impressao.modo-paisagem .map-container {
+    flex: none !important;
+    width: 276mm !important;
+    height: 167mm !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    position: relative !important;
+    border: 0.25mm solid #0f172a !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+}
+
+body.preparando-impressao.modo-paisagem #map {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+}
+
+body.preparando-impressao.modo-paisagem .footer-print {
+    display: none !important;
+}
+
+@media print {
+    body.modo-paisagem {
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        box-sizing: border-box !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    body.modo-paisagem .container {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 281mm !important;
+        height: 193mm !important;
+        border: 0.5mm solid #0f172a !important;
+        padding: 2mm !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
+        background: #ffffff !important;
+        position: relative !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+    }
+
+    /* Filete interno neatline */
+    body.modo-paisagem .container::after {
+        content: '';
+        position: absolute;
+        top: 1mm;
+        bottom: 1mm;
+        left: 1mm;
+        right: 1mm;
+        border: 0.2mm solid #475569;
+        pointer-events: none;
+    }
+
+    /* Cabeçalho Técnico Paisagem */
+    body.modo-paisagem .header-print {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        border-bottom: 0.5mm solid #0f172a !important;
+        padding: 2mm 3mm !important;
+        margin-bottom: 2mm !important;
+        background: #f8fafc !important;
+        height: 19mm !important;
+        flex-shrink: 0 !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+        position: static !important;
+        width: 100% !important;
+    }
+
+    body.modo-paisagem .header-print .logo-area {
+        display: flex !important;
+        align-items: center !important;
+        gap: 3mm !important;
+        flex-shrink: 0 !important;
+    }
+
+    body.modo-paisagem .header-print .print-logo {
+        height: 14mm !important;
+        width: auto !important;
+        object-fit: contain !important;
+        display: block !important;
+    }
+
+    body.modo-paisagem .header-print .title-area {
+        flex: 1 !important;
+        text-align: center !important;
+        padding: 0 6mm !important;
+        min-width: 0 !important;
+    }
+
+    body.modo-paisagem .header-print #print-title {
+        font-size: 15pt !important;
+        font-weight: 800 !important;
+        color: #0f172a !important;
+        margin: 0 !important;
+        line-height: 1.15 !important;
+        text-transform: uppercase !important;
+        display: block !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    body.modo-paisagem .header-print .subtitle {
+        font-size: 8pt !important;
+        font-weight: 600 !important;
+        color: #475569 !important;
+        margin-top: 0.8mm !important;
+        display: block !important;
+    }
+
+    body.modo-paisagem .header-print .meta-area {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        justify-content: center !important;
+        font-size: 7pt !important;
+        color: #334155 !important;
+        border-left: 1px solid #cbd5e1 !important;
+        padding-left: 4mm !important;
+        min-width: 34mm !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* Conteúdo principal e área exata do mapa panorâmico (275.5mm x 166.5mm) */
+    body.modo-paisagem .main-content {
+        display: flex !important;
+        flex: 1 !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+
+    body.modo-paisagem .map-container {
+        flex: none !important;
+        width: 276mm !important;
+        height: 167mm !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        position: relative !important;
+        border: 0.25mm solid #0f172a !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        background: #ffffff !important;
+    }
+
+    body.modo-paisagem #map {
+        width: 100% !important;
+        height: 100% !important;
+        position: relative !important;
+        top: 0 !important;
+        left: 0 !important;
+    }
+
+    /* Rosa dos ventos sobreposta */
+    body.modo-paisagem .cartographic-north {
+        display: flex !important;
+        position: absolute !important;
+        top: 4mm !important;
+        right: 4mm !important;
+        z-index: 1000 !important;
+        width: 13mm !important;
+        height: 13mm !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: rgba(255, 255, 255, 0.92) !important;
+        border: 1px solid #0f172a !important;
+        border-radius: 50% !important;
+    }
+
+    /* Carimbo / Rodapé Técnico Paisagem - Oculto conforme solicitado */
+    body.modo-paisagem .footer-print {
+        display: none !important;
+    }
+}

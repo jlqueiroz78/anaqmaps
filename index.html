@@ -24,20 +24,26 @@
 </head>
 
 <body>
-    <!-- Cabeçalho de impressão (visível apenas ao imprimir) -->
-    <div class="header-print">
-        <div class="print-logo-title">
-            <img src="assets/images/Logo_trans_1.png" alt="Logo_Cidade" class="print-logo">
-            <h1 id="print-title">Título Mapa ...</h1>
-        </div>
-    </div>
-
     <div class="container">
+        <!-- Cabeçalho de impressão (visível apenas ao imprimir) -->
+        <div class="header-print">
+            <div class="logo-area">
+                <img src="assets/images/Logo_trans_4.png" alt="Logo_Cidade" class="print-logo">
+            </div>
+            <div class="title-area">
+                <h1 id="print-title">Título Mapa ...</h1>
+                <span class="subtitle" id="print-subtitle">Vigilância Ambiental - UVIS Mooca</span>
+            </div>
+            <div class="meta-area">
+                <span id="print-date-label"></span>
+            </div>
+        </div>
+
         <!-- Cabeçalho principal -->
         <div class="header">
             <div class="logo">
                 <i class="fas fa-map-marked-alt"></i>
-                <img src="assets/images/Logo_trans_1.png" alt="Logo_Cidade">
+                <img src="assets/images/Logo_trans_4.png" alt="Logo_Cidade">
             </div>
 
             <input type="text" class="title-input" id="map-title" placeholder="Título do Mapa ...">
@@ -178,13 +184,20 @@
             <div class="map-container">
                 <div id="map"></div>
                 <div id="printFrame" class="print-frame" style="display: none;"></div>
-                <div id="printFrameLabel" class="print-frame-label" style="display: none;">ÁREA DE IMPRESSÃO A4</div>
+                <!--<div id="printFrameLabel" class="print-frame-label" style="display: none;">ÁREA DE IMPRESSÃO A4</div> -->
                 <div class="print-frame-controls">
-                    <div class="print-frame-controls-title">Moldura A4</div>
+                    <div class="print-frame-controls-title" id="printFrameOrientationBadge">Moldura A4</div>
+                    <div class="print-frame-coords" id="printFrameCoords">
+                        <div><strong>NO:</strong> --</div>
+                        <div><strong>SE:</strong> --</div>
+                    </div>
                     <button class="frame-toggle" onclick="alternarOrientacaoMoldura()">
                         <i class="fas fa-sync-alt"></i> Alternar Orientação
                     </button>
-                    <button class="frame-toggle frame-toggle-btn" onclick="toggleMolduraImpressao()">
+                    <button class="frame-toggle" onclick="prepararImpressao()">
+                        <i class="fas fa-print"></i> Imprimir Área
+                    </button>
+                    <button class="frame-toggle secondary frame-toggle-btn" onclick="toggleMolduraImpressao()">
                         <i class="fas fa-eye-slash"></i> Ocultar Moldura
                     </button>
                 </div>
@@ -210,6 +223,7 @@
     <script src="js/polygon-manager.js"></script>
     <script src="js/movement.js"></script>
     <script src="js/search.js"></script>
+    <script src="js/print-frames.js"></script>
     <script src="js/print.js"></script>
     <script src="js/title-sync.js"></script>
     <script src="js/main.js"></script>

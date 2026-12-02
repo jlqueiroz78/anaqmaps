@@ -18,6 +18,7 @@ async function inicializarCamadaBase() {
                 minZoom: 0
             }
         ).addTo(mapa);
+        
     } 
 
 inicializarCamadaBase();

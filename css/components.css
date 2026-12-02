@@ -343,3 +343,117 @@
     weight: 2;
     dashArray: '5, 5';
 }
+
+/* Estilo base para o círculo */
+.circle-radius {
+  /* Cor da borda (stroke) */
+  stroke: #808080;
+  stroke-opacity: 1;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  
+  /* Cor de preenchimento */
+  fill: none;
+  fill-opacity: 0.2;
+  fill-rule: evenodd;
+  
+  /* Transições suaves para interações */
+  transition: stroke-width 0.2s ease, fill-opacity 0.2s ease, stroke-opacity 0.2s ease;
+}
+
+/* Efeito ao passar o mouse */
+.circle-radius:hover {
+  stroke-width: 4;
+  fill-opacity: 0.35;
+  cursor: pointer;
+}
+
+/* Estado ativo (clique) */
+.circle-radius:active {
+  fill-opacity: 0.5;
+  stroke-width: 5;
+}
+
+/* Variação: círculo destacado/ativo */
+.circle-radius.active {
+  stroke: #ff6600;
+  fill: #ff6600;
+  fill-opacity: 0.3;
+  stroke-width: 4;
+}
+
+/* Animação pulsante (opcional) */
+@keyframes pulse-circle {
+  0% {
+    fill-opacity: 0.2;
+    stroke-width: 3;
+  }
+  50% {
+    fill-opacity: 0.4;
+    stroke-width: 5;
+  }
+  100% {
+    fill-opacity: 0.2;
+    stroke-width: 3;
+  }
+}
+
+.circle-radius.pulsing {
+  animation: pulse-circle 2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Tabela de atributos do popup de elementos e marcadores importados (Padrão SIG / ArcGIS) */
+.popup-table-container {
+    max-width: 340px;
+    max-height: 280px;
+    overflow-y: auto;
+    overflow-x: auto;
+    margin: 8px 0;
+    border: 1px solid #9cbce2;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.popup-table {
+    font-family: Arial, Verdana, 'Segoe UI', Tahoma, sans-serif;
+    font-size: 12px;
+    text-align: left;
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+.popup-table td {
+    padding: 3px 6px;
+    line-height: 1.35;
+    vertical-align: middle;
+    word-break: break-word;
+    color: #000000;
+}
+
+/* Primeira coluna (Chave / Campo do SIG) */
+.popup-table tr td:first-child {
+    font-weight: normal;
+    width: 42%;
+}
+
+/* Linhas com zebra alternada correspondendo a bgcolor="#D4E4F3" */
+.popup-table tr.row-alt {
+    background-color: #D4E4F3 !important;
+}
+
+.popup-table tr:hover {
+    filter: brightness(0.96);
+}
+
+/* Linha de cabeçalho do código / setor correspondendo a background="#9CBCE2" */
+.popup-table tr.popup-table-header-row td {
+    background-color: #9CBCE2 !important;
+    color: #000000 !important;
+    font-weight: bold !important;
+    text-align: center !important;
+    font-size: 12px !important;
+    padding: 4px 6px !important;
+}

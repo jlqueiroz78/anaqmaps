@@ -1,0 +1,336 @@
+/* ==========================================================================
+   MOLDURA DE IMPRESSÃO A4 - FORMATO RETRATO (PORTRAIT)
+   Dimensões físicas A4: 210mm (largura) x 297mm (altura)
+   Área útil (@page margin 8mm): 194mm x 280mm
+   Área exata do mapa impresso: 188.5mm x 250.5mm (proporção 0.7525)
+   Projeto: AnaqMaps - Vigilância Ambiental Mooca
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. VISUALIZAÇÃO EM TELA (PREVIEW / GUIA DE ENQUADRAMENTO NA TELA)
+   -------------------------------------------------------------------------- */
+
+.print-frame.a4-portrait {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1.5px solid rgba(47, 128, 237, 0.8);
+    border-radius: 3px;
+    background-color: transparent;
+    pointer-events: none;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   2. REGRAS DE IMPRESSÃO (PAGED MEDIA @PAGE E @MEDIA PRINT)
+   -------------------------------------------------------------------------- */
+
+@page print-portrait-page {
+    size: A4 portrait;
+    margin: 8mm;
+}
+
+body.modo-retrato {
+    page: print-portrait-page;
+}
+
+body.preparando-impressao.modo-retrato .container {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 194mm !important;
+    height: 280mm !important;
+    border: 0.5mm solid #0f172a !important;
+    padding: 2mm !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    position: relative !important;
+}
+
+body.preparando-impressao.modo-retrato .container::after {
+    content: '';
+    position: absolute;
+    top: 1mm;
+    bottom: 1mm;
+    left: 1mm;
+    right: 1mm;
+    border: 0.2mm solid #475569;
+    pointer-events: none;
+}
+
+body.preparando-impressao.modo-retrato .header-print {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    border-bottom: 0.5mm solid #0f172a !important;
+    padding: 2mm 3mm !important;
+    margin-bottom: 2mm !important;
+    background: #f8fafc !important;
+    height: 22mm !important;
+    flex-shrink: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    position: static !important;
+    width: 100% !important;
+}
+
+body.preparando-impressao.modo-retrato .header-print .logo-area {
+    display: flex !important;
+    align-items: center !important;
+    gap: 3mm !important;
+    flex-shrink: 0 !important;
+}
+
+body.preparando-impressao.modo-retrato .header-print .print-logo {
+    height: 16mm !important;
+    width: auto !important;
+    object-fit: contain !important;
+    display: block !important;
+}
+
+body.preparando-impressao.modo-retrato .header-print .title-area {
+    flex: 1 !important;
+    text-align: center !important;
+    padding: 0 4mm !important;
+    min-width: 0 !important;
+}
+
+body.preparando-impressao.modo-retrato .header-print #print-title {
+    font-size: 14pt !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    line-height: 1.15 !important;
+    text-transform: uppercase !important;
+    display: block !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+body.preparando-impressao.modo-retrato .header-print .subtitle {
+    font-size: 8pt !important;
+    font-weight: 600 !important;
+    color: #475569 !important;
+    margin-top: 0.8mm !important;
+    display: block !important;
+}
+
+body.preparando-impressao.modo-retrato .header-print .meta-area {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    font-size: 7pt !important;
+    color: #334155 !important;
+    border-left: 1px solid #cbd5e1 !important;
+    padding-left: 3mm !important;
+    min-width: 30mm !important;
+    flex-shrink: 0 !important;
+}
+
+body.preparando-impressao.modo-retrato .main-content {
+    display: flex !important;
+    flex: 1 !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+body.preparando-impressao.modo-retrato .map-container {
+    flex: none !important;
+    width: 189mm !important;
+    height: 251mm !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    position: relative !important;
+    border: 0.25mm solid #0f172a !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+}
+
+body.preparando-impressao.modo-retrato #map {
+    width: 100% !important;
+    height: 100% !important;
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+}
+
+body.preparando-impressao.modo-retrato .footer-print {
+    display: none !important;
+}
+
+@media print {
+    body.modo-retrato {
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        box-sizing: border-box !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    body.modo-retrato .container {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 194mm !important;
+        height: 280mm !important;
+        border: 0.5mm solid #0f172a !important;
+        padding: 2mm !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
+        background: #ffffff !important;
+        position: relative !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+    }
+
+    /* Filete interno neatline */
+    body.modo-retrato .container::after {
+        content: '';
+        position: absolute;
+        top: 1mm;
+        bottom: 1mm;
+        left: 1mm;
+        right: 1mm;
+        border: 0.2mm solid #475569;
+        pointer-events: none;
+    }
+
+    /* Cabeçalho Técnico Retrato */
+    body.modo-retrato .header-print {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        border-bottom: 0.5mm solid #0f172a !important;
+        padding: 2mm 3mm !important;
+        margin-bottom: 2mm !important;
+        background: #f8fafc !important;
+        height: 22mm !important;
+        flex-shrink: 0 !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+        position: static !important;
+        width: 100% !important;
+    }
+
+    body.modo-retrato .header-print .logo-area {
+        display: flex !important;
+        align-items: center !important;
+        gap: 3mm !important;
+        flex-shrink: 0 !important;
+    }
+
+    body.modo-retrato .header-print .print-logo {
+        height: 16mm !important;
+        width: auto !important;
+        object-fit: contain !important;
+        display: block !important;
+    }
+
+    body.modo-retrato .header-print .title-area {
+        flex: 1 !important;
+        text-align: center !important;
+        padding: 0 4mm !important;
+        min-width: 0 !important;
+    }
+
+    body.modo-retrato .header-print #print-title {
+        font-size: 14pt !important;
+        font-weight: 800 !important;
+        color: #0f172a !important;
+        margin: 0 !important;
+        line-height: 1.15 !important;
+        text-transform: uppercase !important;
+        display: block !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    body.modo-retrato .header-print .subtitle {
+        font-size: 8pt !important;
+        font-weight: 600 !important;
+        color: #475569 !important;
+        margin-top: 0.8mm !important;
+        display: block !important;
+    }
+
+    body.modo-retrato .header-print .meta-area {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-end !important;
+        justify-content: center !important;
+        font-size: 7pt !important;
+        color: #334155 !important;
+        border-left: 1px solid #cbd5e1 !important;
+        padding-left: 3mm !important;
+        min-width: 30mm !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* Conteúdo principal e área exata do mapa (188.5mm x 250.5mm) */
+    body.modo-retrato .main-content {
+        display: flex !important;
+        flex: 1 !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+
+    body.modo-retrato .map-container {
+        flex: none !important;
+        width: 189mm !important;
+        height: 251mm !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        position: relative !important;
+        border: 0.25mm solid #0f172a !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        background: #ffffff !important;
+    }
+
+    body.modo-retrato #map {
+        width: 100% !important;
+        height: 100% !important;
+        position: relative !important;
+        top: 0 !important;
+        left: 0 !important;
+    }
+
+    /* Rosa dos ventos sobreposta */
+    body.modo-retrato .cartographic-north {
+        display: flex !important;
+        position: absolute !important;
+        top: 4mm !important;
+        right: 4mm !important;
+        z-index: 1000 !important;
+        width: 13mm !important;
+        height: 13mm !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: rgba(255, 255, 255, 0.92) !important;
+        border: 1px solid #0f172a !important;
+        border-radius: 50% !important;
+    }
+
+    /* Carimbo / Rodapé Técnico Retrato - Oculto conforme solicitado */
+    body.modo-retrato .footer-print {
+        display: none !important;
+    }
+}
