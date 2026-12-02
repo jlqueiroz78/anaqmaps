@@ -2,8 +2,38 @@
    INICIALIZAÇÃO DO MAPA E CONTROLES
    ============================================= */
 
-// Mapa base
-const mapa = L.map('map').setView([-23.5664559, -46.5776674], 17);
+// Mapa base com zoom fracionário de alta precisão
+const mapa = L.map('map', {
+    zoomSnap: 0,               // Permite qualquer nível de zoom fracionário
+    zoomDelta: 0.1,            // Passo fino padrão para teclado/controles
+    wheelPxPerZoomLevel: 150,  // Scroll do mouse mais suave e preciso
+    wheelDebounceTime: 40
+}).setView([-23.5664559, -46.5776674], 17);
+
+// Ajusta o zoom do mapa em passos exatos de metros (baseado na largura padrão de 100px da barra de escala)
+function ajustarZoomPorMetros(deltaMetros) {
+    const lat = mapa.getCenter().lat;
+    const zoomAtual = mapa.getZoom();
+    const metrosPorPixel = (40075016.686 * Math.cos(lat * Math.PI / 180)) / (256 * Math.pow(2, zoomAtual));
+    const metrosAtuais = metrosPorPixel * 100;
+    const novosMetros = Math.max(2, metrosAtuais + deltaMetros);
+    const novoZoom = zoomAtual + Math.log2(metrosAtuais / novosMetros);
+
+    const minZ = mapa.getMinZoom();
+    const maxZ = mapa.getMaxZoom();
+    mapa.setZoom(Math.min(maxZ, Math.max(minZ, novoZoom)));
+}
+
+// Sobrescreve os botões + e - para aumentar/diminuir de 10m em 10m
+mapa.zoomIn = function (delta, options) {
+    ajustarZoomPorMetros(-10);
+    return this;
+};
+
+mapa.zoomOut = function (delta, options) {
+    ajustarZoomPorMetros(10);
+    return this;
+};
 
 async function inicializarCamadaBase() {     
    

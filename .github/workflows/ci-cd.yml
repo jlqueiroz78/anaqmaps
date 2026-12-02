@@ -1,0 +1,66 @@
+name: CI/CD AnaqMaps
+
+on:
+  push:
+    branches:
+      - main      
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Verificar estrutura de arquivos obrigatórios
+        run: |
+          test -f index.html
+          test -d js
+          test -d css
+
+      - name: Validar sintaxe dos arquivos JavaScript
+        run: |
+          for file in js/*.js; do
+            echo "Verificando $file..."
+            node --check "$file"
+          done
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Preparar diretório de distribuição
+        run: |
+          mkdir -p dist
+          cp -r index.html site.webmanifest assets css js templates dist/
+
+      - name: Upload do artefato para GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy para GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
