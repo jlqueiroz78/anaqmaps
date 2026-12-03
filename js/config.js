@@ -86,6 +86,7 @@ const CAMADAS_PREDEFINIDAS = [
 
 // Variáveis globais de estado
 let marcador = null;
+let marcadores = [];
 let marcadorBusca = null;
 let circulo = null;
 let circuloAtivo = false;

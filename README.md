@@ -20,9 +20,14 @@ Projetada com interface intuitiva, padrão visual institucional (**`#2F80ED`**) 
 - Rótulos textuais personalizados aplicados diretamente a cada polígono.
 
 ### 📍 Marcadores e Raio de Amostragem
-- Inserção de marcadores pontuais com controles de arrastar (*drag & drop*).
-- Ativação de raio/círculo geográfico de **150 metros** com estilo visual tracejado.
-- Popup de ações rápidas: remoção, alternância de raio e trava/destrava de posição.
+- Inserção de **múltiplos marcadores** pontuais com controles de arrastar (*drag & drop*).
+- **Rótulos editáveis** exibidos diretamente no mapa para cada marcador.
+- Ativação individual de raio/círculo geográfico de **150 metros** por marcador (sem remover os círculos anteriores).
+- Popup de ações rápidas: edição de rótulo, remoção, alternância de raio individual e trava/destrava de posição.
+
+### 🔎 Controle de Zoom de Alta Precisão
+- Zoom fracionário contínuo (`zoomSnap: 0`) e rolagem suave pelo mouse (`wheelPxPerZoomLevel: 150`).
+- Botões `+` e `-` calibrados para ajustar a escala do mapa em passos de **10 metros**.
 
 ### 📂 Importação de Arquivos KML
 - **Upload manual**: importe arquivos `.kml` locais arrastando ou selecionando do computador.
@@ -58,6 +63,9 @@ Todo o sistema segue o padrão de cores corporativo **`#2F80ED`**:
 
 ```text
 AnaqMaps/
+├── .github/
+│   └── workflows/
+│       └── ci-cd.yml            # Pipeline CI/CD (teste, build e deploy no GitHub Pages)
 ├── assets/
 │   └── images/
 │       └── Logo_trans_1.png     # Logotipo institucional
