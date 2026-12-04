@@ -34,14 +34,15 @@
 
 /* Rótulo de polígono desenhado */
 .custom-label {
-    border: 2px solid #2F80ED;
-    color: #2F80ED;
+    border: 2px solid none;
+    color: rgba(0, 0, 0, 1);
+    background: none !important;
 }
 
 .custom-label.transparent {
-    background: rgba(255, 255, 255, 0.3) !important;
-    color: rgba(52, 152, 219, 0.5) !important;
-    border-color: rgba(52, 152, 219, 0.5) !important;
+    background: rgba(211, 211, 211, 0.2) !important;
+    color: rgba(0, 0, 0, 1) !important;
+    border-color: none !important;
 }
 
 .custom-label.dragging {
@@ -52,8 +53,8 @@
 
 /* Rótulo de KML */
 .kml-label {
-    /*border: 2px solid #e74c3c;*/
-    color: black;
+    border: 2px solid none;
+    color: rgba(0, 0, 0, 1);
     background: none !important;
 }
 
